@@ -1,5 +1,5 @@
 import { Button, Chip } from "@heroui/react"
-import { Cloud, Cpu, HardDrive, Monitor } from "lucide-react"
+import { Cloud, Cpu, HardDrive, LayoutTemplate, Monitor, Shapes } from "lucide-react"
 
 const products = [
 	{
@@ -8,6 +8,20 @@ const products = [
 		description:
 			"Pre-built, fully responsive landing page templates. Drop in your content and deploy in minutes.",
 		badge: "Popular",
+	},
+	{
+		icon: LayoutTemplate,
+		title: "Layout Framework",
+		description:
+			"Responsive page structure and layout primitives built on Tailwind CSS v4. Compose sections, grids, and spacing without boilerplate.",
+		badge: "New",
+	},
+	{
+		icon: Shapes,
+		title: "UI Kit",
+		description:
+			"Ready-to-use interface elements and patterns built on HeroUI v3. Consistent styling, accessible by default.",
+		badge: "Stable",
 	},
 	{
 		icon: Monitor,
@@ -55,7 +69,7 @@ export const Products = () => {
 					{products.map((product) => (
 						<div
 							key={product.title}
-							className="group relative rounded-xl border border-gray-200 bg-linear-to-br from-gray-50 to-transparent p-4"
+							className="group relative flex h-full flex-col rounded-xl border border-gray-200 bg-linear-to-br from-gray-50 to-transparent p-4"
 						>
 							{product.badge && (
 								<Chip
@@ -72,7 +86,7 @@ export const Products = () => {
 							<h3 className="mt-4 font-semibold text-gray-800 text-sm tracking-tight">
 								{product.title}
 							</h3>
-							<p className="mt-2 font-extralight text-gray-600 text-sm leading-relaxed">
+							<p className="mt-2 flex-1 font-extralight text-gray-600 text-sm leading-relaxed">
 								{product.description}
 							</p>
 							<Button

@@ -3,9 +3,15 @@ import { AudioWaveform } from "lucide-react"
 const footerLinks = {
 	products: [
 		{ label: "Landing Kit", href: "#products" },
+		{ label: "Layout Framework", href: "#products" },
+		{ label: "UI Kit", href: "#products" },
 		{ label: "Component Library", href: "#products" },
 		{ label: "Analytics Hub", href: "#products" },
 		{ label: "Asset Optimizer", href: "#products" },
+	],
+	docs: [
+		{ label: "Quick Start", href: "#docs" },
+		{ label: "Full API Docs", href: "#docs" },
 	],
 	company: [
 		{ label: "About Us", href: "#about" },
@@ -17,7 +23,7 @@ export const Footer = () => {
 	return (
 		<footer className="border-gray-200 border-t bg-gray-50">
 			<div className="mx-auto max-w-6xl py-8">
-				<div className="grid grid-cols-[2fr_1fr_1fr] gap-x-16">
+				<div className="grid grid-cols-[2fr_1fr_1fr_1fr] gap-x-16">
 					<div>
 						<a href="#hero" className="flex items-center gap-2">
 							<AudioWaveform strokeWidth={1.5} className="h-6 w-6 text-indigo-700" />
@@ -39,6 +45,22 @@ export const Footer = () => {
 									<a
 										href={link.href}
 										className="font-normal text-gray-500 text-sm transition-colors hover:text-indigo-800"
+									>
+										{link.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+
+					<div>
+						<h4 className="font-medium text-gray-800 text-sm tracking-tight">Docs</h4>
+						<ul className="mt-4 flex flex-col gap-y-1">
+							{footerLinks.docs.map((link) => (
+								<li key={link.label}>
+									<a
+										href={link.href}
+										className="font-light text-gray-500 text-sm transition-colors hover:text-indigo-800"
 									>
 										{link.label}
 									</a>
