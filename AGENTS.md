@@ -41,6 +41,7 @@ import { Card } from "@heroui/react";
 | Пакеты | `@heroui/system`, `@heroui/theme` | `@heroui/react`, `@heroui/styles` |
 
 ### Проверка API (источник истины)
+- **Сначала HeroUI MCP** (сервер `heroui-react`, в OpenCode — `tools["heroui-react"]`): `list_components` → `get_component_docs` для анатомии/пропсов, `get_component_source_styles` для CSS-вариантов `@heroui/styles`, `get_theme_variables` для токенов темы. Доки идут с `mcp-api.heroui.com` и соответствуют нашей версии (v3.2.9) — но `.Root`-экспорты в них не описаны, поэтому см. следующий пункт.
 - Реальный API смотрите в `node_modules/@heroui/react/dist/components/*/index.d.ts`.
 - Не используйте выдуманные субкомпоненты (`Button.Text`, `Button.Spinner` и т.п.) — их нет в v3.
 - Compound-компоненты: `Card.*`, `Button.Root`, `Dropdown.*`, `Modal.*` и др. — проверяйте по `.d.ts`.
