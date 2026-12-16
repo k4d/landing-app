@@ -1,6 +1,7 @@
 // @ts-check
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
+import { redact } from "@tanstack/redact/vite";
 import { defineConfig, fontProviders } from "astro/config";
 
 // https://astro.build/config
@@ -13,7 +14,7 @@ export default defineConfig({
   integrations: [react()],
 
   vite: {
-    plugins: [...tailwindcss()],
+    plugins: [...tailwindcss(), redact({ environments: ["client"] })],
   },
 
   fonts: [
