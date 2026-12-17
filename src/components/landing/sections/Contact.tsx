@@ -9,14 +9,22 @@ import {
 	TextArea,
 	TextField,
 } from "@heroui/react"
-import { Mail, MapPin, MessageSquare, Send } from "lucide-react"
+import { type LucideIcon, Mail, MapPin, MessageSquare, Send } from "lucide-react"
 import { useState } from "react"
 
-const contactInfo = [
+interface ContactInfoItem {
+	icon: LucideIcon
+	title: string
+	text: string
+	href?: string
+}
+
+const contactInfo: ContactInfoItem[] = [
 	{
 		icon: Mail,
 		title: "Email",
 		text: "hello@landingapp.dev",
+		href: "mailto:hello@landingapp.dev",
 	},
 	{
 		icon: MapPin,
@@ -50,29 +58,35 @@ export const Contact = () => {
 					</p>
 
 					<div className="mt-10 flex flex-col gap-y-4">
-						{contactInfo.map((item) => (
-							<a
-								key={item.title}
-								href={
-									item.title === "Email"
-										? "mailto:hello@landingapp.dev"
-										: item.title === "Live Chat"
-											? "#contact"
-											: undefined
-								}
-								className="group flex items-center gap-x-4 transition-opacity hover:opacity-80"
-							>
-								<div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-indigo-100 bg-linear-to-br from-white to-transparent">
-									<item.icon className="h-5 w-5 text-indigo-800" strokeWidth={1} />
+						{contactInfo.map((item) => {
+							const content = (
+								<>
+									<div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-indigo-100 bg-linear-to-br from-white to-transparent">
+										<item.icon className="h-5 w-5 text-indigo-800" strokeWidth={1} />
+									</div>
+									<div>
+										<p className="font-medium text-gray-800 text-sm tracking-tight">{item.title}</p>
+										<p className="font-extralight text-gray-600 text-sm leading-relaxed">
+											{item.text}
+										</p>
+									</div>
+								</>
+							)
+
+							return item.href ? (
+								<a
+									key={item.title}
+									href={item.href}
+									className="group flex items-center gap-x-4 transition-opacity hover:opacity-80"
+								>
+									{content}
+								</a>
+							) : (
+								<div key={item.title} className="flex items-center gap-x-4">
+									{content}
 								</div>
-								<div>
-									<p className="font-medium text-gray-800 text-sm tracking-tight">{item.title}</p>
-									<p className="font-extralight text-gray-600 text-sm leading-relaxed">
-										{item.text}
-									</p>
-								</div>
-							</a>
-						))}
+							)
+						})}
 					</div>
 				</div>
 
@@ -82,8 +96,15 @@ export const Contact = () => {
 					onSubmit={(e) => {
 						e.preventDefault()
 						const formData = new FormData(e.currentTarget)
-						const data = Object.fromEntries(formData)
-						console.log("Form submitted:", data)
+						const firstName = String(formData.get("firstName") ?? "")
+						const lastName = String(formData.get("lastName") ?? "")
+						const email = String(formData.get("email") ?? "")
+						const message = String(formData.get("message") ?? "")
+						const subject = encodeURIComponent(`Project inquiry from ${firstName} ${lastName}`)
+						const body = encodeURIComponent(
+							`Name: ${firstName} ${lastName}\nEmail: ${email}\n\n${message}`,
+						)
+						window.location.href = `mailto:hello@landingapp.dev?subject=${subject}&body=${body}`
 					}}
 				>
 					<FieldGroup className="grid grid-cols-2 gap-4">
