@@ -4,20 +4,20 @@ import { Logo } from "./Logo"
 
 const footerLinks = {
 	products: [
-		{ label: "Landing Kit", href: "#products" },
-		{ label: "Layout Framework", href: "#products" },
-		{ label: "UI Kit", href: "#products" },
-		{ label: "Component Library", href: "#products" },
-		{ label: "Analytics Hub", href: "#products" },
-		{ label: "Asset Optimizer", href: "#products" },
+		{ label: "Landing Kit", href: "/#products" },
+		{ label: "Layout Framework", href: "/#products" },
+		{ label: "UI Kit", href: "/#products" },
+		{ label: "Component Library", href: "/#products" },
+		{ label: "Analytics Hub", href: "/#products" },
+		{ label: "Asset Optimizer", href: "/#products" },
 	],
 	docs: [
-		{ label: "Quick Start", href: "#docs" },
-		{ label: "Full API Docs", href: "#docs" },
+		{ label: "Quick Start", href: "/#docs" },
+		{ label: "Full API Docs", href: "/#docs" },
 	],
 	company: [
-		{ label: "About Us", href: "#about" },
-		{ label: "Contact", href: "#contact" },
+		{ label: "About Us", href: "/#about" },
+		{ label: "Contact", href: "/#contact" },
 	],
 }
 
@@ -88,7 +88,7 @@ export const Footer = () => {
 						&copy; {new Date().getFullYear()} Landing App. All rights reserved.
 					</p>
 					<Link
-						href="#hero"
+						href="/#hero"
 						className="gap-x-1 font-light text-gray-400 text-sm no-underline hover:text-gray-600 hover:no-underline active:no-underline"
 					>
 						Back to top

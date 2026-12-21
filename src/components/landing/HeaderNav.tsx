@@ -1,11 +1,11 @@
 import { Link } from "@heroui/react"
 
 const links = [
-	{ href: "#products", label: "Products" },
-	{ href: "#features", label: "Features" },
-	{ href: "#about", label: "About Us" },
-	{ href: "#contact", label: "Contact Us" },
-	{ href: "#docs", label: "Docs" },
+	{ href: "/#products", label: "Products" },
+	{ href: "/#features", label: "Features" },
+	{ href: "/#about", label: "About Us" },
+	{ href: "/#contact", label: "Contact Us" },
+	{ href: "/#docs", label: "Docs" },
 ]
 
 export const HeaderNav = () => {

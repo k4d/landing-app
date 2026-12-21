@@ -4,7 +4,7 @@ import { AudioWaveform } from "lucide-react"
 export const Logo = () => {
 	return (
 		<Link
-			href="#hero"
+			href="/#hero"
 			className="flex items-center gap-2 no-underline hover:no-underline active:no-underline"
 		>
 			<AudioWaveform strokeWidth={1.5} className="h-6 w-6 text-indigo-700" />
