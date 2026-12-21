@@ -5,11 +5,11 @@ import Layout from "@/layouts/Layout.astro";
 ---
 
 <Layout>
-	<Hero {...landing.hero} client:visible />
-	<Products {...landing.products} client:visible />
-	<Features {...landing.features} client:visible />
-	<About {...landing.about} client:visible />
+	<Hero {...landing.hero} />
+	<Products {...landing.products} />
+	<Features {...landing.features} />
+	<About {...landing.about} />
 	<Contact {...landing.contact} client:visible />
-	<Docs {...landing.docs} client:visible />
+	<Docs {...landing.docs} />
 	<Cta {...landing.cta} client:visible />
 </Layout>
