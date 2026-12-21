@@ -1,7 +1,8 @@
 import { Button, FieldError, Form, Input, TextField } from "@heroui/react"
 import { ArrowRight } from "lucide-react"
+import type { CtaSection } from "@/data/landing"
 
-export const Cta = () => {
+export const Cta = ({ intro, form }: CtaSection) => {
 	return (
 		<section id="cta" className="relative w-full overflow-hidden py-24">
 			<div
@@ -23,14 +24,13 @@ export const Cta = () => {
 			/>
 			<div className="relative mx-auto max-w-6xl px-16 text-center">
 				<p className="mb-3 font-normal text-gray-400 text-xs uppercase tracking-widest">
-					Get early access
+					{intro.eyebrow}
 				</p>
 				<h2 className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter">
-					Ready to ship faster?
+					{intro.title}
 				</h2>
 				<p className="mx-auto mt-4 max-w-lg font-extralight text-base text-gray-600 leading-relaxed">
-					Join the waitlist and be the first to try the platform. No spam, just updates when we
-					launch.
+					{intro.description}
 				</p>
 				<Form
 					className="mx-auto mt-8 flex max-w-md items-center gap-3"
@@ -43,13 +43,13 @@ export const Cta = () => {
 				>
 					<div className="flex-1 text-left">
 						<TextField
-							aria-label="Email"
+							aria-label={form.emailLabel}
 							className="relative"
 							isRequired
 							name="email"
 							validate={(value) => {
 								if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-									return "Please enter a valid email"
+									return form.emailError
 								}
 								return null
 							}}
@@ -57,7 +57,7 @@ export const Cta = () => {
 							<Input
 								autoComplete="email"
 								className="rounded-lg placeholder:text-gray-400"
-								placeholder="you@example.com"
+								placeholder={form.emailPlaceholder}
 								type="email"
 							/>
 							<FieldError className="absolute -bottom-5 left-0 text-xs" />
@@ -69,7 +69,7 @@ export const Cta = () => {
 						variant="outline"
 						className="group h-11 border-indigo-200 bg-indigo-50 text-indigo-600 transition-colors duration-300 hover:border-indigo-600 hover:bg-indigo-100"
 					>
-						<span className="font-light text-base">Join Waitlist</span>
+						<span className="font-light text-base">{form.submitLabel}</span>
 						<ArrowRight
 							strokeWidth={1.5}
 							className="h-4 w-4 text-indigo-600 transition-transform group-hover:translate-x-0.5"

@@ -1,13 +1,9 @@
-import { Button } from "@heroui/react"
+import { Link } from "@heroui/react"
 import { ArrowRight } from "lucide-react"
 import type { ReactElement } from "react"
+import type { HeroContent } from "@/data/landing"
 
-interface Props {
-	title?: string
-	description?: string
-}
-
-export const Hero = ({ title, description }: Props): ReactElement => {
+export const Hero = ({ title, description }: HeroContent): ReactElement => {
 	return (
 		<section
 			id="hero"
@@ -40,35 +36,31 @@ export const Hero = ({ title, description }: Props): ReactElement => {
 					id="hero-title"
 					className="bg-linear-to-r from-indigo-950 to-indigo-600 bg-clip-text font-bold text-6xl text-transparent tracking-tighter motion-safe:animate-hero-heading"
 				>
-					{title ?? "Build. Ship. Scale."}
+					{title}
 				</h1>
 
 				<p className="mt-8 font-extralight text-base text-gray-600 leading-relaxed motion-safe:animate-hero-lead">
-					{description ??
-						"The modern foundation for crafting exceptional digital experiences — fast, fluid, and built to last."}
+					{description}
 				</p>
 			</div>
 
 			<div className="mt-8 flex items-center justify-center gap-x-2 motion-safe:animate-hero-cta">
-				<Button
-					size="md"
-					aria-label="Try it free"
-					className="group h-11 bg-linear-to-r from-indigo-900 to-indigo-600 hover:brightness-110"
+				<Link
+					href="/signup"
+					className="button button--md button--primary group h-11 gap-2 bg-linear-to-r from-indigo-900 to-indigo-600 no-underline hover:brightness-110 hover:no-underline active:no-underline"
 				>
 					<span className="font-light text-base text-white">Try it free</span>
 					<ArrowRight
 						strokeWidth={1.5}
-						className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+						className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
 					/>
-				</Button>
-				<Button
-					size="md"
-					variant="outline"
-					aria-label="Learn more"
-					className="border-indigo-200 bg-indigo-50 text-indigo-600 transition-colors duration-300 hover:scale-[1.02] hover:border-indigo-600 hover:bg-indigo-100"
+				</Link>
+				<Link
+					href="#features"
+					className="button button--md button--outline border-indigo-200 bg-indigo-50 text-indigo-600 no-underline transition-colors duration-300 hover:scale-[1.02] hover:border-indigo-600 hover:bg-indigo-100 hover:no-underline active:no-underline"
 				>
 					<span className="font-normal text-sm">Learn More</span>
-				</Button>
+				</Link>
 			</div>
 		</section>
 	)

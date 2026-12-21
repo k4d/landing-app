@@ -1,62 +1,62 @@
-import { Button } from "@heroui/react"
-import { BookOpen, Code } from "lucide-react"
+import { Card, Link } from "@heroui/react"
+import { BookOpen, Code, type LucideIcon } from "lucide-react"
+import type { DocIcon, DocsSection } from "@/data/landing"
 
-const docs = [
-	{
-		icon: BookOpen,
-		title: "Quick Start",
-		description:
-			"Get up and running in minutes. Installation guides, basic setup, and your first deploy.",
-	},
-	{
-		icon: Code,
-		title: "Full API Docs",
-		description: "Complete reference for every component, prop, and hook. Examples included.",
-	},
-]
+const docIcons: Record<DocIcon, LucideIcon> = {
+	bookOpen: BookOpen,
+	code: Code,
+}
 
-export const Docs = () => {
+export const Docs = ({ intro, items }: DocsSection) => {
 	return (
 		<section id="docs" className="w-full bg-white py-16">
 			<div className="mx-auto grid max-w-6xl grid-cols-2 items-start gap-x-16">
 				<div>
 					<p className="mb-2 font-normal text-gray-400 text-xs tracking-widest">
-						<span className="text-indigo-600">05</span>
+						<span className="text-indigo-600">{intro.number}</span>
 						<span className="mx-2 mb-0.5 inline-block h-px w-4 bg-gray-400/50 align-middle" />
-						<span className="uppercase">Documentation</span>
+						<span className="uppercase">{intro.eyebrow}</span>
 					</p>
 					<h2 className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter">
-						Everything you need
+						{intro.title}
 					</h2>
 					<p className="mt-8 font-extralight text-base text-gray-600 leading-relaxed">
-						Explore our guides and documentation to start building with confidence.
+						{intro.description}
 					</p>
 				</div>
 
 				<div className="grid grid-cols-2 gap-4 justify-self-end">
-					{docs.map((doc) => (
-						<div
-							key={doc.title}
-							className="group relative rounded-xl border border-gray-200 bg-linear-to-br from-gray-50 to-transparent p-4"
-						>
-							<div className="flex h-12 w-12 items-center justify-center rounded-full border border-indigo-100 bg-linear-to-br from-white to-transparent">
-								<doc.icon className="h-5 w-5 text-indigo-800" strokeWidth={1} />
-							</div>
-							<h3 className="mt-4 font-semibold text-gray-800 text-sm tracking-tight">
-								{doc.title}
-							</h3>
-							<p className="mt-2 font-extralight text-gray-600 text-sm leading-relaxed">
-								{doc.description}
-							</p>
-							<Button
-								variant="outline"
-								size="sm"
-								className="mt-4 border-indigo-100 transition-colors duration-300 hover:border-indigo-400 hover:bg-transparent"
+					{items.map((doc) => {
+						const Icon = docIcons[doc.icon]
+
+						return (
+							<Card
+								key={doc.title}
+								variant="default"
+								className="group relative gap-0 rounded-xl border border-gray-200 bg-transparent bg-linear-to-br from-gray-50 to-transparent p-4 shadow-none"
 							>
-								<span className="font-normal text-xs">Read more</span>
-							</Button>
-						</div>
-					))}
+								<Card.Header className="flex flex-1 flex-col gap-0">
+									<div className="flex h-12 w-12 items-center justify-center rounded-full border border-indigo-100 bg-linear-to-br from-white to-transparent">
+										<Icon className="h-5 w-5 text-indigo-800" strokeWidth={1} />
+									</div>
+									<Card.Title className="mt-4 font-semibold text-gray-800 text-sm tracking-tight">
+										{doc.title}
+									</Card.Title>
+									<Card.Description className="mt-2 flex-1 font-extralight text-gray-600 text-sm leading-relaxed">
+										{doc.description}
+									</Card.Description>
+								</Card.Header>
+								<Card.Footer className="mt-4">
+									<Link
+										href={doc.href}
+										className="button button--sm button--outline border-indigo-100 no-underline transition-colors duration-300 hover:border-indigo-400 hover:bg-transparent hover:no-underline active:no-underline"
+									>
+										<span className="font-normal text-xs">Read more</span>
+									</Link>
+								</Card.Footer>
+							</Card>
+						)
+					})}
 				</div>
 			</div>
 		</section>

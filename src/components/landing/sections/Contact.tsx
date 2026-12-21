@@ -6,39 +6,21 @@ import {
 	Form,
 	Input,
 	Label,
+	Link,
 	TextArea,
 	TextField,
 } from "@heroui/react"
 import { type LucideIcon, Mail, MapPin, MessageSquare, Send } from "lucide-react"
 import { useState } from "react"
+import type { ContactIcon, ContactSection } from "@/data/landing"
 
-interface ContactInfoItem {
-	icon: LucideIcon
-	title: string
-	text: string
-	href?: string
+const contactIcons: Record<ContactIcon, LucideIcon> = {
+	mail: Mail,
+	mapPin: MapPin,
+	messageSquare: MessageSquare,
 }
 
-const contactInfo: ContactInfoItem[] = [
-	{
-		icon: Mail,
-		title: "Email",
-		text: "hello@landingapp.dev",
-		href: "mailto:hello@landingapp.dev",
-	},
-	{
-		icon: MapPin,
-		title: "Location",
-		text: "San Francisco, CA",
-	},
-	{
-		icon: MessageSquare,
-		title: "Live Chat",
-		text: "Available 9am — 5pm PST",
-	},
-]
-
-export const Contact = () => {
+export const Contact = ({ intro, items, form }: ContactSection) => {
 	const [messageLength, setMessageLength] = useState(0)
 
 	return (
@@ -46,23 +28,24 @@ export const Contact = () => {
 			<div className="mx-auto grid max-w-6xl grid-cols-2 items-start gap-x-16">
 				<div>
 					<p className="mb-2 font-normal text-gray-400 text-xs tracking-widest">
-						<span className="text-indigo-600">04</span>
+						<span className="text-indigo-600">{intro.number}</span>
 						<span className="mx-2 mb-0.5 inline-block h-px w-4 bg-gray-400/50 align-middle" />
-						<span className="uppercase">Contact</span>
+						<span className="uppercase">{intro.eyebrow}</span>
 					</p>
 					<h2 className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter">
-						Let's build something together
+						{intro.title}
 					</h2>
 					<p className="mt-8 font-extralight text-base text-gray-600 leading-relaxed">
-						Have a project in mind? Reach out and we'll help you turn it into reality.
+						{intro.description}
 					</p>
 
 					<div className="mt-10 flex flex-col gap-y-4">
-						{contactInfo.map((item) => {
+						{items.map((item) => {
+							const Icon = contactIcons[item.icon]
 							const content = (
 								<>
 									<div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-indigo-100 bg-linear-to-br from-white to-transparent">
-										<item.icon className="h-5 w-5 text-indigo-800" strokeWidth={1} />
+										<Icon className="h-5 w-5 text-indigo-800" strokeWidth={1} />
 									</div>
 									<div>
 										<p className="font-medium text-gray-800 text-sm tracking-tight">{item.title}</p>
@@ -74,13 +57,13 @@ export const Contact = () => {
 							)
 
 							return item.href ? (
-								<a
+								<Link
 									key={item.title}
 									href={item.href}
-									className="group flex items-center gap-x-4 transition-opacity hover:opacity-80"
+									className="group flex items-center gap-x-4 no-underline transition-opacity hover:opacity-80 hover:no-underline active:no-underline"
 								>
 									{content}
-								</a>
+								</Link>
 							) : (
 								<div key={item.title} className="flex items-center gap-x-4">
 									{content}
@@ -109,13 +92,19 @@ export const Contact = () => {
 				>
 					<FieldGroup className="grid grid-cols-2 gap-4">
 						<TextField isRequired name="firstName">
-							<Label>First name</Label>
-							<Input className="rounded-lg placeholder:text-gray-400" placeholder="John" />
+							<Label>{form.firstNameLabel}</Label>
+							<Input
+								className="rounded-lg placeholder:text-gray-400"
+								placeholder={form.firstNamePlaceholder}
+							/>
 							<FieldError />
 						</TextField>
 						<TextField isRequired name="lastName">
-							<Label>Last name</Label>
-							<Input className="rounded-lg placeholder:text-gray-400" placeholder="Doe" />
+							<Label>{form.lastNameLabel}</Label>
+							<Input
+								className="rounded-lg placeholder:text-gray-400"
+								placeholder={form.lastNamePlaceholder}
+							/>
 							<FieldError />
 						</TextField>
 					</FieldGroup>
@@ -126,17 +115,17 @@ export const Contact = () => {
 						type="email"
 						validate={(value) => {
 							if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-								return "Please enter a valid email"
+								return form.emailError
 							}
 							return null
 						}}
 					>
-						<Label>Email</Label>
+						<Label>{form.emailLabel}</Label>
 						<Input
 							className="rounded-lg placeholder:text-gray-400"
-							placeholder="john@example.com"
+							placeholder={form.emailPlaceholder}
 						/>
-						<Description>We'll never share your email.</Description>
+						<Description>{form.emailDescription}</Description>
 						<FieldError />
 					</TextField>
 
@@ -145,20 +134,22 @@ export const Contact = () => {
 						name="message"
 						validate={(value) => {
 							if (value.length < 10) {
-								return "Message must be at least 10 characters"
+								return form.messageError
 							}
 							return null
 						}}
 					>
-						<Label>Message</Label>
+						<Label>{form.messageLabel}</Label>
 						<TextArea
 							className="rounded-lg placeholder:text-gray-400"
 							maxLength={500}
-							placeholder="Tell us about your project..."
+							placeholder={form.messagePlaceholder}
 							rows={4}
 							onChange={(e) => setMessageLength(e.target.value.length)}
 						/>
-						<Description>{messageLength} of 500 characters (min 10)</Description>
+						<Description>
+							{messageLength} {form.messageCounterSuffix}
+						</Description>
 						<FieldError />
 					</TextField>
 
@@ -168,7 +159,7 @@ export const Contact = () => {
 							size="md"
 							className="group h-11 bg-linear-to-r from-indigo-900 to-indigo-600 hover:brightness-110"
 						>
-							<span className="font-light text-base text-white">Send Message</span>
+							<span className="font-light text-base text-white">{form.submitLabel}</span>
 							<Send
 								strokeWidth={1.5}
 								className="h-4 w-4 text-white transition-transform group-hover:translate-x-0.5"

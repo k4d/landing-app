@@ -1,64 +1,52 @@
-import { Box, Braces, Globe, Sparkles } from "lucide-react"
+import { Box, Braces, Globe, type LucideIcon, Sparkles } from "lucide-react"
+import type { AboutIcon, AboutSection } from "@/data/landing"
 
-export const About = () => {
-	const principles = [
-		{
-			icon: Box,
-			title: "Zero-config",
-			text: "Start building instantly with a curated stack that just works.",
-		},
-		{
-			icon: Braces,
-			title: "Minimal JS",
-			text: "Ship less JavaScript. Astro delivers near-zero runtime by default.",
-		},
-		{
-			icon: Globe,
-			title: "Edge-ready",
-			text: "Deploy anywhere — fast by default, faster with edge compute.",
-		},
-		{
-			icon: Sparkles,
-			title: "Designed for scale",
-			text: "Component islands, partial hydration, and lazy loading built in.",
-		},
-	]
+const aboutIcons: Record<AboutIcon, LucideIcon> = {
+	box: Box,
+	braces: Braces,
+	globe: Globe,
+	sparkles: Sparkles,
+}
 
+export const About = ({ intro, items }: AboutSection) => {
 	return (
 		<section id="about" className="w-full bg-white py-16">
 			<div className="mx-auto grid max-w-6xl grid-cols-2 items-start gap-x-16">
 				<div>
 					<p className="mb-2 font-normal text-gray-400 text-xs tracking-widest">
-						<span className="text-indigo-600">03</span>
+						<span className="text-indigo-600">{intro.number}</span>
 						<span className="mx-2 mb-0.5 inline-block h-px w-4 bg-gray-400/50 align-middle" />
-						<span className="uppercase">About</span>
+						<span className="uppercase">{intro.eyebrow}</span>
 					</p>
 					<h2 className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter">
-						Built for teams that ship with confidence
+						{intro.title}
 					</h2>
 					<p className="mt-8 font-extralight text-base text-gray-600 leading-relaxed">
-						We combine the best of static site generation with modern component frameworks. Astro
-						delivers near-instant loads, React brings interactivity where it matters, and Tailwind
-						CSS keeps every pixel on brand.
+						{intro.description}
 					</p>
 					<p className="mt-4 font-extralight text-base text-gray-500 leading-relaxed">
-						No bloated bundles. No unnecessary JavaScript. Just a focused stack that lets you move
-						fast without breaking things.
+						{intro.note}
 					</p>
 				</div>
 
 				<div className="flex flex-col gap-y-4 justify-self-end">
-					{principles.map((item) => (
-						<div key={item.title} className="flex items-center gap-x-4">
-							<div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-indigo-100">
-								<item.icon className="h-5 w-5 text-indigo-600" strokeWidth={1} />
+					{items.map((item) => {
+						const Icon = aboutIcons[item.icon]
+
+						return (
+							<div key={item.title} className="flex items-center gap-x-4">
+								<div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-indigo-100">
+									<Icon className="h-5 w-5 text-indigo-600" strokeWidth={1} />
+								</div>
+								<div>
+									<p className="font-medium text-gray-800 text-sm tracking-tight">{item.title}</p>
+									<p className="font-extralight text-gray-600 text-sm leading-relaxed">
+										{item.description}
+									</p>
+								</div>
 							</div>
-							<div>
-								<p className="font-medium text-gray-800 text-sm tracking-tight">{item.title}</p>
-								<p className="font-extralight text-gray-600 text-sm leading-relaxed">{item.text}</p>
-							</div>
-						</div>
-					))}
+						)
+					})}
 				</div>
 			</div>
 		</section>
