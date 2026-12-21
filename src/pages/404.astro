@@ -1,0 +1,12 @@
+---
+import { NotFound } from "@/components/landing";
+import { defaultLocale, site } from "@/data/site";
+import Layout from "@/layouts/Layout.astro";
+
+const locale = defaultLocale;
+const content = site[locale].pages.notFound;
+---
+
+<Layout title={content.title} description={content.description} locale={locale} noindex>
+	<NotFound {...content} />
+</Layout>

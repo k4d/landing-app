@@ -1,27 +1,35 @@
 ---
 import { Font } from "astro:assets";
 import { Footer, Header } from "@/components/landing";
+import { defaultLocale, type Locale, site } from "@/data/site";
 import "@/styles/global.css";
 
 interface Props {
-	title: string;
-	description: string;
+	title?: string;
+	description?: string;
+	locale?: Locale;
+	noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { locale = defaultLocale, title, description, noindex = false } = Astro.props;
+const meta = site[locale];
+const pageTitle = title ? `${meta.name}: ${title}` : meta.name;
+const pageDescription = description ?? meta.description;
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-pt-24">
+<html lang={locale} class="scroll-pt-24">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<meta name="description" content={description} />
+		<meta name="description" content={pageDescription} />
+		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<Font cssVariable="--font-manrope" preload />
 		<Font cssVariable="--font-sora" preload />
-		<title>{title}</title>
+		<title>{pageTitle}</title>
+		<slot name="head" />
 	</head>
 	<body class="flex min-h-screen flex-col">
 		<Header client:idle />
