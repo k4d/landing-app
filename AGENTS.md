@@ -1,6 +1,6 @@
 # AGENTS.md — Руководство по проекту
 
-**Стек:** Astro 7, React 19, HeroUI v3, Tailwind CSS v4, TypeScript strict (закреплён на 6.x), Biome, Bun
+**Стек:** Astro 7, React 19, Redact (`@tanstack/redact`), HeroUI v3, Tailwind CSS v4, TypeScript strict (закреплён на 6.x), Biome, Playwright, Bun
 
 ---
 
@@ -55,12 +55,14 @@ import { Card } from "@heroui/react";
 - **Используйте `onPress`, а не `onClick`** — для доступности
 
 ### Проверка установки
+- Redact: `@tanstack/redact` — клиентский рантайм, подключается в `astro.config.mjs` через `redact({ environments: ["client"] })` (подробнее — «Клиентский рантайм (Redact)»).
 ```bash
 # Уже в package.json:
-# "astro": "^7.3.8", "@astrojs/react": "^7.0.1"
-# "@heroui/react": "^3.2.6"
-# "@heroui/styles": "^3.2.6"
-# "tailwindcss": "^4.3.3", "@tailwindcss/vite": "^4.3.3"
+# "astro": "7.5.2", "@astrojs/react": "7.1.10"
+# "@tanstack/redact": "^0.3.1"  # redact({ environments: ["client"] }) в astro.config.mjs
+# "@heroui/react": "^3.2.9"
+# "@heroui/styles": "^3.2.9"
+# "tailwindcss": "^4.3.5", "@tailwindcss/vite": "^4.3.5"
 ```
 
 ```css
@@ -285,6 +287,23 @@ export const contactFormFields = [
 - Semicolons: asNeeded
 - Organize imports: on
 
+### Клиентский рантайм (Redact)
+- Клиентская гидратация React-островов идёт через `@tanstack/redact` (`redact({ environments: ["client"] })` в `astro.config.mjs`), а не через стандартный клиентский React DOM. Серверный рендер остаётся на React.
+- Плагин `redactReactIdentifierStrategy` в `astro.config.mjs` принудительно задаёт `identifierStrategy: "react"` в точке гидратации Astro — это нужно для совпадения `useId` между SSR и клиентом. Не удалять и не менять без проверки гидратации.
+- Redact не выставляет `__reactFiber$`/`__reactProps$` на DOM-узлах — не завязывать код и тесты на внутренние ключи React; для ожидания гидратации использовать `waitForHydration` из `tests/e2e/helpers.ts`.
+
+### Тестирование (Playwright)
+- Тесты: `tests/e2e/` (`home`, `navigation`, `contact`, `cta`, `a11y`), конфиг — `playwright.config.ts`. Форматтер и линтер Biome уже покрывают `./tests` и конфиг.
+- Команды:
+  - `bun run test:e2e` — сборка + `astro preview` на `127.0.0.1:4321` + Chromium + все E2E;
+  - `bun run test:e2e:ui` — UI Mode;
+  - `bun run test:e2e:report` — HTML-отчёт.
+- **Гидратация:** для `client:visible`-островов ждать снятия атрибута `ssr` у `astro-island` через `waitForHydration` из `tests/e2e/helpers.ts` — см. раздел «Клиентский рантайм (Redact)».
+- **Версии:** `@playwright/test` и `playwright-core` закреплены на `1.56.0` (macOS 12, Chromium `1194`) — не обновлять без проверки совместимости. При отсутствии браузера: `bunx playwright install chromium`.
+- **A11y:** `a11y.spec.ts` гоняет axe-core на `/` и `/404`; правило `color-contrast` отключено из-за текущей палитры (`text-gray-400`, `text-gray-300`) — см. `notes/todo.md`.
+- **Husky:** `pre-commit` — `lint` + `typecheck`; `pre-push` — `test:e2e`. Обходить (`--no-verify`) только осознанно.
+- Тестовые селекторы должны опираться на доступные роли/лейблы и существующие `id` секций; новые интерактивные формы и якоря сопровождать E2E-тестами.
+
 ---
 
 ## ✅ Критерии готовности
@@ -296,7 +315,7 @@ export const contactFormFields = [
 - [ ] Используются паттерны HeroUI v3 (составные компоненты, семантические варианты, `onPress`)
 - [ ] Применяются паттерны композиции (нет размножения булевых пропсов)
 - [ ] Дизайн: характерный, не типовая «ИИ»-эстетика
-- [ ] Тесты проходят (когда добавлены)
+- [ ] E2E проходят (`bun run test:e2e`)
 
 ---
 
