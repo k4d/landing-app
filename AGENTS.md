@@ -58,8 +58,8 @@ import { Card } from "@heroui/react";
 - Redact: `@tanstack/redact` — клиентский рантайм, подключается в `astro.config.mjs` через `redact({ environments: ["client"] })` (подробнее — «Клиентский рантайм (Redact)»).
 ```bash
 # Уже в package.json:
-# "astro": "7.5.2", "@astrojs/react": "7.1.10"
-# "@tanstack/redact": "^0.3.1"  # redact({ environments: ["client"] }) в astro.config.mjs
+# "astro": "7.5.3", "@astrojs/react": "7.1.11"
+# "@tanstack/redact": "^0.4.0"  # redact({ environments: ["client"] }) в astro.config.mjs
 # "@heroui/react": "^3.2.9"
 # "@heroui/styles": "^3.2.9"
 # "tailwindcss": "^4.3.5", "@tailwindcss/vite": "^4.3.5"
