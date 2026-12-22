@@ -11,6 +11,11 @@ node_modules/
 # logs
 *.log
 
+# playwright
+playwright-report/
+test-results/
+blob-report/
+
 # caches
 .cache/
 
