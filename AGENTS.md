@@ -238,6 +238,9 @@ const value = use(Context); // а не useContext()
 
 ## 📋 Правила, специфичные для проекта
 
+### Astro-острова
+- Секции и блоки без клиентской логики держать в `.astro`, а не в React только ради разметки — меньше клиентского JS и быстрее страница.
+
 ### Структура компонентов
 ```
 src/components/
@@ -322,6 +325,23 @@ export const contactFormFields = [
 ## 🎬 Руководство по анимациям GSAP
 
 **Пакеты:** `gsap` + `@gsap/react` (совместимы с React 19)
+
+### Скиллы GSAP
+
+В OpenCode установлены официальные скиллы GSAP в `~/.agents/skills/` (репозиторий `greensock/gsap-skills`). Активируются через `skill://`:
+
+| Скилл | Когда использовать |
+|-------|-------------------|
+| `gsap-core` | Базовый API: `gsap.to/from/fromTo`, easing, stagger, `matchMedia` |
+| `gsap-timeline` | Последовательности, `gsap.timeline()`, position parameter |
+| `gsap-scrolltrigger` | Скролл-анимации, pin, scrub, parallax |
+| `gsap-plugins` | Flip, Draggable, ScrollTo, SplitText, CustomEase и др. |
+| `gsap-react` | `useGSAP`, cleanup, React 19 |
+| `gsap-frameworks` | Vue/Svelte (для проекта не актуально) |
+| `gsap-performance` | 60fps, transforms, батчинг |
+| `gsap-utils` | `clamp`, `mapRange`, `snap`, `toArray` и др. |
+
+Перед написанием GSAP-кода загрузить нужный скилл через `skill://gsap-*`. Повторная установка: `npx skills add https://github.com/greensock/gsap-skills`. MCP-сервера для GSAP нет — скиллы его заменяют.
 
 ### Установка
 ```bash
@@ -583,6 +603,7 @@ function AnimatedComponent() {
 - Документация Tailwind v4: `https://tailwindcss.com/docs`
 - Документация GSAP: `https://gsap.com/docs/v3/`
 - GSAP React: `https://gsap.com/docs/v3/Plugins/ScrollTrigger/`
+- GSAP-скиллы: `skill://gsap-core`, `skill://gsap-timeline`, `skill://gsap-scrolltrigger`, `skill://gsap-plugins`, `skill://gsap-react`, `skill://gsap-performance`, `skill://gsap-utils`
 - Паттерны Vercel/React: этот файл + `skill://vercel-composition-patterns`
 - Веб-рекомендации: `skill://web-design-guidelines` (вызов: «review my UI»)
 - Руководство по апгрейду Astro: `https://docs.astro.build/en/guides/upgrade-to/v7/`
