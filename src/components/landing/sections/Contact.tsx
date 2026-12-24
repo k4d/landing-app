@@ -12,6 +12,7 @@ import {
 } from "@heroui/react"
 import { type LucideIcon, Mail, MapPin, MessageSquare, Send } from "lucide-react"
 import { useState } from "react"
+import { SectionIntro } from "@/components/landing/SectionIntro"
 import type { ContactIcon, ContactSection } from "@/data/landing"
 
 const contactIcons: Record<ContactIcon, LucideIcon> = {
@@ -27,20 +28,7 @@ export const Contact = ({ intro, items, form }: ContactSection) => {
 		<section id="contact" aria-labelledby="contact-title" className="w-full py-16">
 			<div className="mx-auto grid max-w-6xl grid-cols-2 items-start gap-x-16">
 				<div>
-					<p className="mb-2 font-normal text-gray-400 text-xs tracking-widest">
-						<span className="text-indigo-600">{intro.number}</span>
-						<span className="mx-2 mb-0.5 inline-block h-px w-4 bg-gray-400/50 align-middle" />
-						<span className="uppercase">{intro.eyebrow}</span>
-					</p>
-					<h2
-						id="contact-title"
-						className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter"
-					>
-						{intro.title}
-					</h2>
-					<p className="mt-8 font-extralight text-base text-gray-600 leading-relaxed">
-						{intro.description}
-					</p>
+					<SectionIntro id="contact-title" intro={intro} />
 
 					<div className="mt-10 flex flex-col gap-y-4">
 						{items.map((item) => {

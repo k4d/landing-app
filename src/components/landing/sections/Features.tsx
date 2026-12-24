@@ -1,5 +1,6 @@
 import { Card } from "@heroui/react"
 import { Code2, Gauge, type LucideIcon, Palette, Shield } from "lucide-react"
+import { SectionIntro } from "@/components/landing/SectionIntro"
 import type { FeatureIcon, FeaturesSection } from "@/data/landing"
 
 const featureIcons: Record<FeatureIcon, LucideIcon> = {
@@ -13,22 +14,7 @@ export const Features = ({ intro, items }: FeaturesSection) => {
 	return (
 		<section id="features" aria-labelledby="features-title" className="w-full py-16">
 			<div className="mx-auto grid max-w-6xl grid-cols-2 items-start gap-x-16">
-				<div>
-					<p className="mb-2 font-normal text-gray-400 text-xs tracking-widest">
-						<span className="text-indigo-600">{intro.number}</span>
-						<span className="mx-2 mb-0.5 inline-block h-px w-4 bg-gray-400/50 align-middle" />
-						<span className="uppercase">{intro.eyebrow}</span>
-					</p>
-					<h2
-						id="features-title"
-						className="whitespace-pre-line bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter"
-					>
-						{intro.title}
-					</h2>
-					<p className="mt-8 font-extralight text-base text-gray-600 leading-relaxed">
-						{intro.description}
-					</p>
-				</div>
+				<SectionIntro id="features-title" intro={intro} titleClassName="whitespace-pre-line" />
 
 				<div className="grid grid-cols-2 gap-4 justify-self-end">
 					{items.map((feature) => {

@@ -1,4 +1,5 @@
 import { Box, Braces, Globe, type LucideIcon, Sparkles } from "lucide-react"
+import { SectionIntro } from "@/components/landing/SectionIntro"
 import type { AboutIcon, AboutSection } from "@/data/landing"
 
 const aboutIcons: Record<AboutIcon, LucideIcon> = {
@@ -12,25 +13,11 @@ export const About = ({ intro, items }: AboutSection) => {
 	return (
 		<section id="about" aria-labelledby="about-title" className="w-full bg-white py-16">
 			<div className="mx-auto grid max-w-6xl grid-cols-2 items-start gap-x-16">
-				<div>
-					<p className="mb-2 font-normal text-gray-400 text-xs tracking-widest">
-						<span className="text-indigo-600">{intro.number}</span>
-						<span className="mx-2 mb-0.5 inline-block h-px w-4 bg-gray-400/50 align-middle" />
-						<span className="uppercase">{intro.eyebrow}</span>
-					</p>
-					<h2
-						id="about-title"
-						className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter"
-					>
-						{intro.title}
-					</h2>
-					<p className="mt-8 font-extralight text-base text-gray-600 leading-relaxed">
-						{intro.description}
-					</p>
+				<SectionIntro id="about-title" intro={intro}>
 					<p className="mt-4 font-extralight text-base text-gray-600 leading-relaxed">
 						{intro.note}
 					</p>
-				</div>
+				</SectionIntro>
 
 				<div className="flex flex-col gap-y-4 justify-self-end">
 					{items.map((item) => {
