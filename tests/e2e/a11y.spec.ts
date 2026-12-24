@@ -9,6 +9,7 @@ test.describe("Accessibility", () => {
 	test("home page has no critical or serious axe violations", async ({ page }) => {
 		await page.goto("/")
 
+		// color-contrast disabled until the Penpot palette is updated (gray-400/gray-300 fail WCAG AA)
 		const results = await new AxeBuilder({ page }).disableRules(["color-contrast"]).analyze()
 		const violations = results.violations.filter(
 			(violation) => violation.impact && seriousImpacts.has(violation.impact),
@@ -20,6 +21,7 @@ test.describe("Accessibility", () => {
 	test("404 page has no critical or serious axe violations", async ({ page }) => {
 		await page.goto("/does-not-exist")
 
+		// color-contrast disabled until the Penpot palette is updated (gray-400/gray-300 fail WCAG AA)
 		const results = await new AxeBuilder({ page }).disableRules(["color-contrast"]).analyze()
 		const violations = results.violations.filter(
 			(violation) => violation.impact && seriousImpacts.has(violation.impact),

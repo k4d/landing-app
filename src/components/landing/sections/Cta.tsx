@@ -4,7 +4,7 @@ import type { CtaSection } from "@/data/landing"
 
 export const Cta = ({ intro, form }: CtaSection) => {
 	return (
-		<section id="cta" className="relative w-full overflow-hidden py-24">
+		<section id="cta" aria-labelledby="cta-title" className="relative w-full overflow-hidden py-24">
 			<div
 				aria-hidden="true"
 				className="pointer-events-none absolute top-1/2 left-1/2 h-350 w-350 -translate-x-1/2 -translate-y-1/2 rounded-full"
@@ -26,7 +26,10 @@ export const Cta = ({ intro, form }: CtaSection) => {
 				<p className="mb-3 font-normal text-gray-400 text-xs uppercase tracking-widest">
 					{intro.eyebrow}
 				</p>
-				<h2 className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter">
+				<h2
+					id="cta-title"
+					className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter"
+				>
 					{intro.title}
 				</h2>
 				<p className="mx-auto mt-4 max-w-lg font-extralight text-base text-gray-600 leading-relaxed">
@@ -67,12 +70,13 @@ export const Cta = ({ intro, form }: CtaSection) => {
 						type="submit"
 						size="md"
 						variant="outline"
-						className="group h-11 border-indigo-200 bg-indigo-50 text-indigo-600 transition-colors duration-300 hover:border-indigo-600 hover:bg-indigo-100"
+						className="group h-11 border-indigo-200 bg-indigo-50 text-indigo-600 motion-safe:transition-colors duration-300 hover:border-indigo-600 hover:bg-indigo-100"
 					>
 						<span className="font-light text-base">{form.submitLabel}</span>
 						<ArrowRight
 							strokeWidth={1.5}
-							className="h-4 w-4 text-indigo-600 transition-transform group-hover:translate-x-0.5"
+							aria-hidden="true"
+							className="h-4 w-4 text-indigo-600 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
 						/>
 					</Button>
 				</Form>

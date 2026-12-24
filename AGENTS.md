@@ -253,7 +253,7 @@ src/components/
 │   ├── sections/          # Секции страницы (Hero, Products и т.д.)
 │   ├── Header.tsx
 │   ├── HeaderNav.tsx      # ✅ Исправить: использовать HeroUI Dropdown
-│   ├── ThemeToggle.tsx    # ✅ Исправить: реализовать переключение темы
+│   ├── ThemeToggle.tsx    # ⏸ отложено: тёмной темы пока нет
 │   └── ...
 └── layout/
     └── Layout.astro

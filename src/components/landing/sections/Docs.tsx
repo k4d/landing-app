@@ -9,7 +9,7 @@ const docIcons: Record<DocIcon, LucideIcon> = {
 
 export const Docs = ({ intro, items }: DocsSection) => {
 	return (
-		<section id="docs" className="w-full bg-white py-16">
+		<section id="docs" aria-labelledby="docs-title" className="w-full bg-white py-16">
 			<div className="mx-auto grid max-w-6xl grid-cols-2 items-start gap-x-16">
 				<div>
 					<p className="mb-2 font-normal text-gray-400 text-xs tracking-widest">
@@ -17,7 +17,10 @@ export const Docs = ({ intro, items }: DocsSection) => {
 						<span className="mx-2 mb-0.5 inline-block h-px w-4 bg-gray-400/50 align-middle" />
 						<span className="uppercase">{intro.eyebrow}</span>
 					</p>
-					<h2 className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter">
+					<h2
+						id="docs-title"
+						className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter"
+					>
 						{intro.title}
 					</h2>
 					<p className="mt-8 font-extralight text-base text-gray-600 leading-relaxed">
@@ -37,7 +40,7 @@ export const Docs = ({ intro, items }: DocsSection) => {
 							>
 								<Card.Header className="flex flex-1 flex-col gap-0">
 									<div className="flex h-12 w-12 items-center justify-center rounded-full border border-indigo-100 bg-linear-to-br from-white to-transparent">
-										<Icon className="h-5 w-5 text-indigo-800" strokeWidth={1} />
+										<Icon className="h-5 w-5 text-indigo-800" strokeWidth={1} aria-hidden="true" />
 									</div>
 									<Card.Title className="mt-4 font-semibold text-gray-800 text-sm tracking-tight">
 										{doc.title}
@@ -49,7 +52,7 @@ export const Docs = ({ intro, items }: DocsSection) => {
 								<Card.Footer className="mt-4">
 									<Link
 										href={doc.href}
-										className="button button--sm button--outline border-indigo-100 no-underline transition-colors duration-300 hover:border-indigo-400 hover:bg-transparent hover:no-underline active:no-underline"
+										className="button button--sm button--outline border-indigo-100 no-underline motion-safe:transition-colors duration-300 hover:border-indigo-400 hover:bg-transparent"
 									>
 										<span className="font-normal text-xs">Read more</span>
 									</Link>

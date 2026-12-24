@@ -35,13 +35,13 @@ export const Footer = () => {
 					</div>
 
 					<div>
-						<h4 className="font-medium text-gray-800 text-sm tracking-tight">Products</h4>
+						<h3 className="font-medium text-gray-800 text-sm tracking-tight">Products</h3>
 						<ul className="mt-4 flex flex-col gap-y-1">
 							{footerLinks.products.map((link) => (
 								<li key={link.label}>
 									<Link
 										href={link.href}
-										className="font-normal text-gray-500 text-sm no-underline transition-colors hover:text-indigo-800 hover:no-underline active:no-underline"
+										className="font-light text-gray-500 text-sm no-underline motion-safe:transition-colors hover:text-indigo-800"
 									>
 										{link.label}
 									</Link>
@@ -51,13 +51,13 @@ export const Footer = () => {
 					</div>
 
 					<div>
-						<h4 className="font-medium text-gray-800 text-sm tracking-tight">Docs</h4>
+						<h3 className="font-medium text-gray-800 text-sm tracking-tight">Docs</h3>
 						<ul className="mt-4 flex flex-col gap-y-1">
 							{footerLinks.docs.map((link) => (
 								<li key={link.label}>
 									<Link
 										href={link.href}
-										className="font-light text-gray-500 text-sm no-underline transition-colors hover:text-indigo-800 hover:no-underline active:no-underline"
+										className="font-light text-gray-500 text-sm no-underline motion-safe:transition-colors hover:text-indigo-800"
 									>
 										{link.label}
 									</Link>
@@ -67,13 +67,13 @@ export const Footer = () => {
 					</div>
 
 					<div>
-						<h4 className="font-medium text-gray-800 text-sm tracking-tight">Company</h4>
+						<h3 className="font-medium text-gray-800 text-sm tracking-tight">Company</h3>
 						<ul className="mt-4 flex flex-col gap-y-1">
 							{footerLinks.company.map((link) => (
 								<li key={link.label}>
 									<Link
 										href={link.href}
-										className="font-light text-gray-500 text-sm no-underline transition-colors hover:text-indigo-800 hover:no-underline active:no-underline"
+										className="font-light text-gray-500 text-sm no-underline motion-safe:transition-colors hover:text-indigo-800"
 									>
 										{link.label}
 									</Link>
@@ -89,7 +89,7 @@ export const Footer = () => {
 					</p>
 					<Link
 						href="/#hero"
-						className="gap-x-1 font-light text-gray-400 text-sm no-underline hover:text-gray-600 hover:no-underline active:no-underline"
+						className="gap-x-1 font-light text-gray-500 text-sm no-underline motion-safe:transition-colors hover:text-indigo-800"
 					>
 						Back to top
 						<Link.Icon aria-hidden="true" className="ms-0 size-4">

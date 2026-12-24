@@ -47,17 +47,18 @@ export const Hero = ({ title, description }: HeroContent): ReactElement => {
 			<div className="mt-8 flex items-center justify-center gap-x-2 motion-safe:animate-hero-cta">
 				<Link
 					href="/signup"
-					className="button button--md button--primary group h-11 gap-2 bg-linear-to-r from-indigo-900 to-indigo-600 no-underline hover:brightness-110 hover:no-underline active:no-underline"
+					className="button button--md button--primary group h-11 gap-2 bg-linear-to-r from-indigo-900 to-indigo-600 no-underline motion-safe:transition-[filter] duration-300 hover:brightness-110"
 				>
 					<span className="font-light text-base text-white">Try it free</span>
 					<ArrowRight
 						strokeWidth={1.5}
+						aria-hidden="true"
 						className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
 					/>
 				</Link>
 				<Link
 					href="#features"
-					className="button button--md button--outline border-indigo-200 bg-indigo-50 text-indigo-600 no-underline transition-colors duration-300 hover:scale-[1.02] hover:border-indigo-600 hover:bg-indigo-100 hover:no-underline active:no-underline"
+					className="button button--md button--outline border-indigo-200 bg-indigo-50 text-indigo-600 no-underline transition-[color,background-color,border-color,transform] duration-300 motion-safe:hover:scale-[1.02] hover:border-indigo-600 hover:bg-indigo-100"
 				>
 					<span className="font-normal text-sm">Learn More</span>
 				</Link>

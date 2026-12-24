@@ -24,7 +24,7 @@ export const Contact = ({ intro, items, form }: ContactSection) => {
 	const [messageLength, setMessageLength] = useState(0)
 
 	return (
-		<section id="contact" className="w-full py-16">
+		<section id="contact" aria-labelledby="contact-title" className="w-full py-16">
 			<div className="mx-auto grid max-w-6xl grid-cols-2 items-start gap-x-16">
 				<div>
 					<p className="mb-2 font-normal text-gray-400 text-xs tracking-widest">
@@ -32,7 +32,10 @@ export const Contact = ({ intro, items, form }: ContactSection) => {
 						<span className="mx-2 mb-0.5 inline-block h-px w-4 bg-gray-400/50 align-middle" />
 						<span className="uppercase">{intro.eyebrow}</span>
 					</p>
-					<h2 className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter">
+					<h2
+						id="contact-title"
+						className="bg-linear-to-r from-gray-800 to-gray-600 bg-clip-text font-bold text-5xl text-transparent tracking-tighter"
+					>
 						{intro.title}
 					</h2>
 					<p className="mt-8 font-extralight text-base text-gray-600 leading-relaxed">
@@ -45,7 +48,7 @@ export const Contact = ({ intro, items, form }: ContactSection) => {
 							const content = (
 								<>
 									<div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-indigo-100 bg-linear-to-br from-white to-transparent">
-										<Icon className="h-5 w-5 text-indigo-800" strokeWidth={1} />
+										<Icon className="h-5 w-5 text-indigo-800" strokeWidth={1} aria-hidden="true" />
 									</div>
 									<div>
 										<p className="font-medium text-gray-800 text-sm tracking-tight">{item.title}</p>
@@ -60,7 +63,7 @@ export const Contact = ({ intro, items, form }: ContactSection) => {
 								<Link
 									key={item.title}
 									href={item.href}
-									className="group flex items-center gap-x-4 no-underline transition-opacity hover:opacity-80 hover:no-underline active:no-underline"
+									className="flex items-center gap-x-4 no-underline motion-safe:transition-opacity hover:opacity-80"
 								>
 									{content}
 								</Link>
@@ -94,6 +97,7 @@ export const Contact = ({ intro, items, form }: ContactSection) => {
 						<TextField isRequired name="firstName">
 							<Label>{form.firstNameLabel}</Label>
 							<Input
+								autoComplete="given-name"
 								className="rounded-lg placeholder:text-gray-400"
 								placeholder={form.firstNamePlaceholder}
 							/>
@@ -102,6 +106,7 @@ export const Contact = ({ intro, items, form }: ContactSection) => {
 						<TextField isRequired name="lastName">
 							<Label>{form.lastNameLabel}</Label>
 							<Input
+								autoComplete="family-name"
 								className="rounded-lg placeholder:text-gray-400"
 								placeholder={form.lastNamePlaceholder}
 							/>
@@ -122,6 +127,7 @@ export const Contact = ({ intro, items, form }: ContactSection) => {
 					>
 						<Label>{form.emailLabel}</Label>
 						<Input
+							autoComplete="email"
 							className="rounded-lg placeholder:text-gray-400"
 							placeholder={form.emailPlaceholder}
 						/>
@@ -157,12 +163,13 @@ export const Contact = ({ intro, items, form }: ContactSection) => {
 						<Button
 							type="submit"
 							size="md"
-							className="group h-11 bg-linear-to-r from-indigo-900 to-indigo-600 hover:brightness-110"
+							className="group h-11 bg-linear-to-r from-indigo-900 to-indigo-600 motion-safe:transition-[filter] duration-300 hover:brightness-110"
 						>
 							<span className="font-light text-base text-white">{form.submitLabel}</span>
 							<Send
 								strokeWidth={1.5}
-								className="h-4 w-4 text-white transition-transform group-hover:translate-x-0.5"
+								aria-hidden="true"
+								className="h-4 w-4 text-white motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
 							/>
 						</Button>
 					</div>
