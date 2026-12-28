@@ -1,4 +1,4 @@
-export { AuthButtons } from "./AuthButtons"
+export { AuthButtons } from "./auth/AuthButtons"
 export { Footer } from "./Footer"
 export { Header } from "./Header"
 export { HeaderNav } from "./HeaderNav"
