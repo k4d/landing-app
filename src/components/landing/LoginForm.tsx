@@ -1,4 +1,4 @@
-import { Button, FieldError, Form, Input, Label, TextField } from "@heroui/react"
+import { Button, Form, Input, Label, TextField } from "@heroui/react"
 import { type SyntheticEvent, useState } from "react"
 import type { LoginCopy } from "@/data/landing/auth"
 import {
@@ -8,6 +8,7 @@ import {
 	loginSchema,
 	toFieldErrors,
 } from "@/schemas/auth"
+import { AuthFieldError } from "./AuthFieldError"
 import { PasswordField } from "./PasswordField"
 
 export const LOGIN_FORM_ID = "login-form"
@@ -58,7 +59,14 @@ export const LoginForm = ({ copy, onForgotPassword }: LoginFormProps) => {
 		event.preventDefault()
 		const result = loginSchema.safeParse(values)
 		if (!result.success) {
-			setErrors(toFieldErrors(result.error, LOGIN_FIELDS))
+			const fieldErrors = toFieldErrors(result.error, LOGIN_FIELDS)
+			setErrors(fieldErrors)
+			const firstInvalidField = LOGIN_FIELDS.find((field) => fieldErrors[field])
+			if (firstInvalidField) {
+				event.currentTarget
+					.querySelector<HTMLInputElement>(`[name="${firstInvalidField}"]`)
+					?.focus()
+			}
 			return
 		}
 		setErrors({})
@@ -82,12 +90,16 @@ export const LoginForm = ({ copy, onForgotPassword }: LoginFormProps) => {
 			>
 				<Label className="after:hidden!">{copy.emailLabel}</Label>
 				<Input
-					autoComplete="email"
+					autoCapitalize="none"
+					autoComplete="username"
+					autoCorrect="off"
 					className="rounded-lg placeholder:text-gray-400"
+					inputMode="email"
 					placeholder={copy.emailPlaceholder}
+					spellCheck={false}
 					onBlur={() => validateField("email")}
 				/>
-				<FieldError>{errors.email}</FieldError>
+				<AuthFieldError message={errors.email} />
 			</TextField>
 
 			<PasswordField

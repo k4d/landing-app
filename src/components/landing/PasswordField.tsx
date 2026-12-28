@@ -1,6 +1,8 @@
-import { Button, Description, FieldError, InputGroup, Label, TextField } from "@heroui/react"
+import { Button, Description, InputGroup, Label, TextField } from "@heroui/react"
 import { Eye, EyeOff } from "lucide-react"
 import { useState } from "react"
+import { PASSWORD_MAX_LENGTH } from "@/schemas/auth"
+import { AuthFieldError } from "./AuthFieldError"
 
 interface PasswordFieldProps {
 	readonly autoComplete: string
@@ -36,9 +38,13 @@ export const PasswordField = ({
 			<Label className="after:hidden!">{label}</Label>
 			<InputGroup fullWidth className="rounded-lg">
 				<InputGroup.Input
+					autoCapitalize="none"
 					autoComplete={autoComplete}
+					autoCorrect="off"
 					className="rounded-s-lg placeholder:text-gray-400"
+					maxLength={PASSWORD_MAX_LENGTH}
 					placeholder={placeholder}
+					spellCheck={false}
 					type={isVisible ? "text" : "password"}
 					onBlur={onBlur}
 				/>
@@ -61,7 +67,7 @@ export const PasswordField = ({
 				</InputGroup.Suffix>
 			</InputGroup>
 			{description ? <Description>{description}</Description> : null}
-			<FieldError>{error}</FieldError>
+			<AuthFieldError message={error} />
 		</TextField>
 	)
 }

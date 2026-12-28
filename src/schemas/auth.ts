@@ -3,6 +3,8 @@ import { auth } from "@/data/landing/auth"
 
 const { errors } = auth
 
+export const PASSWORD_MAX_LENGTH = 128
+
 const emailSchema = z
 	.string()
 	.trim()
@@ -16,7 +18,10 @@ export const forgotPasswordSchema = z.object({
 
 export const loginSchema = z.object({
 	email: emailSchema,
-	password: z.string().min(1, errors.passwordRequired),
+	password: z
+		.string()
+		.min(1, errors.passwordRequired)
+		.max(PASSWORD_MAX_LENGTH, errors.passwordTooLong),
 })
 
 export const signupSchema = z
@@ -26,7 +31,7 @@ export const signupSchema = z
 			.string()
 			.min(1, errors.passwordRequired)
 			.min(8, errors.passwordTooShort)
-			.max(128, errors.passwordTooLong),
+			.max(PASSWORD_MAX_LENGTH, errors.passwordTooLong),
 		confirmPassword: z.string().min(1, errors.confirmPasswordRequired),
 	})
 	.superRefine((values, ctx) => {

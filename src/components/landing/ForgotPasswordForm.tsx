@@ -1,4 +1,4 @@
-import { FieldError, Form, Input, Label, TextField } from "@heroui/react"
+import { Form, Input, Label, TextField } from "@heroui/react"
 import { type SyntheticEvent, useState } from "react"
 import type { ForgotPasswordCopy } from "@/data/landing/auth"
 import {
@@ -8,6 +8,7 @@ import {
 	forgotPasswordSchema,
 	toFieldErrors,
 } from "@/schemas/auth"
+import { AuthFieldError } from "./AuthFieldError"
 
 export const FORGOT_PASSWORD_FORM_ID = "forgot-password-form"
 
@@ -56,7 +57,14 @@ export const ForgotPasswordForm = ({ copy }: ForgotPasswordFormProps) => {
 		event.preventDefault()
 		const result = forgotPasswordSchema.safeParse(values)
 		if (!result.success) {
-			setErrors(toFieldErrors(result.error, FORGOT_PASSWORD_FIELDS))
+			const fieldErrors = toFieldErrors(result.error, FORGOT_PASSWORD_FIELDS)
+			setErrors(fieldErrors)
+			const firstInvalidField = FORGOT_PASSWORD_FIELDS.find((field) => fieldErrors[field])
+			if (firstInvalidField) {
+				event.currentTarget
+					.querySelector<HTMLInputElement>(`[name="${firstInvalidField}"]`)
+					?.focus()
+			}
 			return
 		}
 		setErrors({})
@@ -80,12 +88,16 @@ export const ForgotPasswordForm = ({ copy }: ForgotPasswordFormProps) => {
 			>
 				<Label className="after:hidden!">{copy.emailLabel}</Label>
 				<Input
+					autoCapitalize="none"
 					autoComplete="email"
+					autoCorrect="off"
 					className="rounded-lg placeholder:text-gray-400"
+					inputMode="email"
 					placeholder={copy.emailPlaceholder}
+					spellCheck={false}
 					onBlur={() => validateField("email")}
 				/>
-				<FieldError>{errors.email}</FieldError>
+				<AuthFieldError message={errors.email} />
 			</TextField>
 		</Form>
 	)

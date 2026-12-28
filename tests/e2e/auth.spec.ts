@@ -13,14 +13,19 @@ test.describe("Auth modal", () => {
 		const loginDialog = await openAuthDialog(page, "Log in")
 
 		await expect(loginDialog).toBeVisible()
-		await expect(loginDialog.getByLabel("Email", { exact: true })).toHaveAttribute(
-			"autocomplete",
-			"email",
-		)
-		await expect(loginDialog.getByLabel("Password", { exact: true })).toHaveAttribute(
-			"autocomplete",
-			"current-password",
-		)
+		const loginEmail = loginDialog.getByLabel("Email", { exact: true })
+		await expect(loginEmail).toHaveAttribute("autocomplete", "username")
+		await expect(loginEmail).toHaveAttribute("autocapitalize", "none")
+		await expect(loginEmail).toHaveAttribute("autocorrect", "off")
+		await expect(loginEmail).toHaveAttribute("inputmode", "email")
+		await expect(loginEmail).toHaveAttribute("spellcheck", "false")
+
+		const loginPassword = loginDialog.getByLabel("Password", { exact: true })
+		await expect(loginPassword).toHaveAttribute("autocomplete", "current-password")
+		await expect(loginPassword).toHaveAttribute("autocapitalize", "none")
+		await expect(loginPassword).toHaveAttribute("autocorrect", "off")
+		await expect(loginPassword).toHaveAttribute("maxlength", "128")
+		await expect(loginPassword).toHaveAttribute("spellcheck", "false")
 		await loginDialog.getByRole("button", { name: "Close" }).click()
 		await expect(loginDialog).toBeHidden()
 
@@ -32,14 +37,12 @@ test.describe("Auth modal", () => {
 			"autocomplete",
 			"email",
 		)
-		await expect(signupDialog.getByLabel("Password", { exact: true })).toHaveAttribute(
-			"autocomplete",
-			"new-password",
-		)
-		await expect(signupDialog.getByLabel("Confirm password", { exact: true })).toHaveAttribute(
-			"autocomplete",
-			"new-password",
-		)
+		const signupPassword = signupDialog.getByLabel("Password", { exact: true })
+		await expect(signupPassword).toHaveAttribute("autocomplete", "new-password")
+		await expect(signupPassword).toHaveAttribute("maxlength", "128")
+		const confirmPassword = signupDialog.getByLabel("Confirm password", { exact: true })
+		await expect(confirmPassword).toHaveAttribute("autocomplete", "new-password")
+		await expect(confirmPassword).toHaveAttribute("maxlength", "128")
 	})
 
 	test("toggles password visibility in login and signup", async ({ page }) => {
@@ -164,12 +167,15 @@ test.describe("Auth modal", () => {
 		})
 
 		const email = dialog.getByLabel("Email", { exact: true })
+		await expect(email).toHaveAttribute("inputmode", "email")
+		await expect(email).toHaveAttribute("autocapitalize", "none")
 		await email.click()
 		await email.blur()
 		await expect(dialog.getByText("Please enter your email")).toBeHidden()
 
 		await dialog.getByRole("button", { name: "Send reset link", exact: true }).click()
-		await expect(dialog.getByText("Please enter your email")).toBeVisible()
+		await expect(email).toBeFocused()
+		await expect(dialog.getByRole("alert")).toHaveText("Please enter your email")
 
 		await email.fill("not-an-email")
 		await expect(dialog.getByText("Please enter your email")).toBeHidden()
@@ -201,6 +207,14 @@ test.describe("Auth modal", () => {
 		await dialog.getByRole("button", { name: "Log in", exact: true }).click()
 		await expect(dialog.getByText("Please enter your email")).toBeVisible()
 		await expect(dialog.getByText("Please enter your password")).toBeVisible()
+		await expect(dialog.getByLabel("Email", { exact: true })).toBeFocused()
+		await expect(dialog.getByRole("alert")).toHaveCount(2)
+
+		await dialog.getByLabel("Email", { exact: true }).fill("jane@example.com")
+		await dialog.getByRole("button", { name: "Log in", exact: true }).click()
+		await expect(dialog.getByLabel("Password", { exact: true })).toBeFocused()
+		await expect(dialog.getByRole("alert")).toHaveCount(1)
+		await expect(dialog.getByRole("alert")).toHaveText("Please enter your password")
 
 		await dialog.getByLabel("Email", { exact: true }).fill("not-an-email")
 		await expect(dialog.getByText("Please enter your email")).toBeHidden()
@@ -231,6 +245,8 @@ test.describe("Auth modal", () => {
 		await expect(dialog.getByText("Please enter your email")).toBeVisible()
 		await expect(dialog.getByText("Please enter your password")).toBeVisible()
 		await expect(dialog.getByText("Please confirm your password")).toBeVisible()
+		await expect(dialog.getByLabel("Email", { exact: true })).toBeFocused()
+		await expect(dialog.getByRole("alert")).toHaveCount(3)
 
 		await dialog.getByLabel("Email", { exact: true }).fill("jane@example.com")
 		await dialog.getByLabel("Email", { exact: true }).fill("")
