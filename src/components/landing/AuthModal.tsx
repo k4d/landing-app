@@ -1,10 +1,26 @@
 import { Button, Modal } from "@heroui/react"
 import { ArrowRight, X } from "lucide-react"
 import { useEffect, useRef } from "react"
-import { type AuthMode, auth } from "@/data/landing/auth"
+import { type AuthFormCopy, type AuthMode, auth } from "@/data/landing/auth"
 import { FORGOT_PASSWORD_FORM_ID, ForgotPasswordForm } from "./ForgotPasswordForm"
 import { LOGIN_FORM_ID, LoginForm } from "./LoginForm"
 import { SIGNUP_FORM_ID, SignupForm } from "./SignupForm"
+
+interface AuthModeConfig {
+	readonly copy: AuthFormCopy
+	readonly formId: string
+	readonly switchMode: AuthMode
+}
+
+const MODE_CONFIG: Record<AuthMode, AuthModeConfig> = {
+	login: { copy: auth.login, formId: LOGIN_FORM_ID, switchMode: "signup" },
+	signup: { copy: auth.signup, formId: SIGNUP_FORM_ID, switchMode: "login" },
+	forgotPassword: {
+		copy: auth.forgotPassword,
+		formId: FORGOT_PASSWORD_FORM_ID,
+		switchMode: "login",
+	},
+}
 
 interface AuthModalProps {
 	readonly isOpen: boolean
@@ -14,26 +30,18 @@ interface AuthModalProps {
 }
 
 export const AuthModal = ({ isOpen, mode, onModeChange, onOpenChange }: AuthModalProps) => {
-	const copy = mode === "login" ? auth.login : mode === "signup" ? auth.signup : auth.forgotPassword
-	const formId =
-		mode === "login" ? LOGIN_FORM_ID : mode === "signup" ? SIGNUP_FORM_ID : FORGOT_PASSWORD_FORM_ID
-	const switchMode: AuthMode = mode === "login" ? "signup" : "login"
+	const { copy, formId, switchMode } = MODE_CONFIG[mode]
 	const bodyRef = useRef<HTMLDivElement>(null)
-	const previousModeRef = useRef<AuthMode | null>(null)
 
 	useEffect(() => {
-		if (!isOpen) {
-			previousModeRef.current = null
-			return
-		}
+		if (!isOpen) return
 
-		const previousMode = previousModeRef.current
-		previousModeRef.current = mode
-		if (previousMode === null || previousMode === mode) return
+		const frame = requestAnimationFrame(() => {
+			bodyRef.current?.querySelector<HTMLInputElement>(`#${formId} input`)?.focus()
+		})
 
-		// Keep keyboard focus inside the dialog when the form changes.
-		bodyRef.current?.querySelector<HTMLInputElement>("input")?.focus()
-	}, [isOpen, mode])
+		return () => cancelAnimationFrame(frame)
+	}, [isOpen, formId])
 
 	return (
 		<Modal.Backdrop isOpen={isOpen} onOpenChange={onOpenChange} variant="blur">

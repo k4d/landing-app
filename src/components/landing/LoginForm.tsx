@@ -1,14 +1,8 @@
-import { Button, Form, Input, Label, TextField } from "@heroui/react"
-import { type SyntheticEvent, useState } from "react"
+import { Button, Form } from "@heroui/react"
 import type { LoginCopy } from "@/data/landing/auth"
-import {
-	type LoginErrors,
-	type LoginField,
-	type LoginInput,
-	loginSchema,
-	toFieldErrors,
-} from "@/schemas/auth"
-import { AuthFieldError } from "./AuthFieldError"
+import { useAuthForm } from "@/hooks/useAuthForm"
+import { type LoginField, type LoginInput, loginSchema } from "@/schemas/auth"
+import { EmailField } from "./EmailField"
 import { PasswordField } from "./PasswordField"
 
 export const LOGIN_FORM_ID = "login-form"
@@ -21,57 +15,11 @@ interface LoginFormProps {
 }
 
 export const LoginForm = ({ copy, onForgotPassword }: LoginFormProps) => {
-	const [values, setValues] = useState<LoginInput>({ email: "", password: "" })
-	const [errors, setErrors] = useState<LoginErrors>({})
-
-	const clearError = (field: LoginField) => {
-		setErrors((current) => {
-			if (!current[field]) return current
-			const next = { ...current }
-			delete next[field]
-			return next
-		})
-	}
-
-	const handleChange = (field: LoginField) => (value: string) => {
-		setValues((current) => ({ ...current, [field]: value }))
-		clearError(field)
-	}
-
-	const validateField = (field: LoginField) => {
-		// Do not validate empty fields on blur; errors for empty fields appear on submit.
-		if (values[field].length === 0) return
-		const result = loginSchema.safeParse(values)
-		const message = result.success
-			? undefined
-			: result.error.issues.find((issue) => issue.path[0] === field)?.message
-
-		setErrors((current) => {
-			if (current[field] === message) return current
-			const next = { ...current }
-			if (message) next[field] = message
-			else delete next[field]
-			return next
-		})
-	}
-
-	const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
-		event.preventDefault()
-		const result = loginSchema.safeParse(values)
-		if (!result.success) {
-			const fieldErrors = toFieldErrors(result.error, LOGIN_FIELDS)
-			setErrors(fieldErrors)
-			const firstInvalidField = LOGIN_FIELDS.find((field) => fieldErrors[field])
-			if (firstInvalidField) {
-				event.currentTarget
-					.querySelector<HTMLInputElement>(`[name="${firstInvalidField}"]`)
-					?.focus()
-			}
-			return
-		}
-		setErrors({})
-		// UI-only stage: credentials are not sent until authentication is wired up.
-	}
+	const { values, errors, handleChange, validateField, handleSubmit } = useAuthForm<LoginInput>({
+		schema: loginSchema,
+		fields: LOGIN_FIELDS,
+		initialValues: { email: "", password: "" },
+	})
 
 	return (
 		<Form
@@ -80,27 +28,15 @@ export const LoginForm = ({ copy, onForgotPassword }: LoginFormProps) => {
 			validationBehavior="aria"
 			onSubmit={handleSubmit}
 		>
-			<TextField
-				isRequired
-				isInvalid={Boolean(errors.email)}
-				name="email"
-				type="email"
+			<EmailField
+				autoComplete="username"
+				error={errors.email}
+				label={copy.emailLabel}
+				placeholder={copy.emailPlaceholder}
 				value={values.email}
+				onBlur={() => validateField("email")}
 				onChange={handleChange("email")}
-			>
-				<Label className="after:hidden!">{copy.emailLabel}</Label>
-				<Input
-					autoCapitalize="none"
-					autoComplete="username"
-					autoCorrect="off"
-					className="rounded-lg placeholder:text-gray-400"
-					inputMode="email"
-					placeholder={copy.emailPlaceholder}
-					spellCheck={false}
-					onBlur={() => validateField("email")}
-				/>
-				<AuthFieldError message={errors.email} />
-			</TextField>
+			/>
 
 			<PasswordField
 				autoComplete="current-password"

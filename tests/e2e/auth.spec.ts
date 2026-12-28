@@ -14,6 +14,7 @@ test.describe("Auth modal", () => {
 
 		await expect(loginDialog).toBeVisible()
 		const loginEmail = loginDialog.getByLabel("Email", { exact: true })
+		await expect(loginEmail).toBeFocused()
 		await expect(loginEmail).toHaveAttribute("autocomplete", "username")
 		await expect(loginEmail).toHaveAttribute("autocapitalize", "none")
 		await expect(loginEmail).toHaveAttribute("autocorrect", "off")
@@ -33,10 +34,9 @@ test.describe("Auth modal", () => {
 
 		await expect(signupDialog).toBeVisible()
 		await expect(signupDialog.getByLabel("Name", { exact: true })).toHaveCount(0)
-		await expect(signupDialog.getByLabel("Email", { exact: true })).toHaveAttribute(
-			"autocomplete",
-			"email",
-		)
+		const signupEmail = signupDialog.getByLabel("Email", { exact: true })
+		await expect(signupEmail).toBeFocused()
+		await expect(signupEmail).toHaveAttribute("autocomplete", "email")
 		const signupPassword = signupDialog.getByLabel("Password", { exact: true })
 		await expect(signupPassword).toHaveAttribute("autocomplete", "new-password")
 		await expect(signupPassword).toHaveAttribute("maxlength", "128")
@@ -289,6 +289,70 @@ test.describe("Auth modal", () => {
 		await expect(page).toHaveURL("/")
 		await expect(dialog.locator('[role="alert"]')).toHaveCount(0)
 		expect(requests).toEqual([])
+	})
+
+	test("submits login with Enter and focuses the first invalid field", async ({ page }) => {
+		const dialog = await openAuthDialog(page, "Log in")
+		const requests: string[] = []
+		page.on("request", (request) => {
+			if (request.method() !== "GET") {
+				requests.push(`${request.method()} ${request.url()}`)
+			}
+		})
+
+		const email = dialog.getByLabel("Email", { exact: true })
+		const password = dialog.getByLabel("Password", { exact: true })
+
+		await email.press("Enter")
+		await expect(dialog.getByText("Please enter your email")).toBeVisible()
+		await expect(dialog.getByText("Please enter your password")).toBeVisible()
+		await expect(email).toBeFocused()
+		await expect(dialog.getByRole("alert")).toHaveCount(2)
+
+		await email.fill("jane@example.com")
+		await password.fill("secret")
+		await password.press("Enter")
+		await expect(dialog).toBeVisible()
+		await expect(page).toHaveURL("/")
+		await expect(dialog.getByRole("alert")).toHaveCount(0)
+		expect(requests).toEqual([])
+	})
+
+	test("submits signup and forgot password forms with Enter", async ({ page }) => {
+		const signupDialog = await openAuthDialog(page, "Start Free")
+		const signupEmail = signupDialog.getByLabel("Email", { exact: true })
+
+		await signupEmail.press("Enter")
+		await expect(signupDialog.getByText("Please enter your email")).toBeVisible()
+		await expect(signupDialog.getByText("Please enter your password")).toBeVisible()
+		await expect(signupDialog.getByText("Please confirm your password")).toBeVisible()
+		await expect(signupEmail).toBeFocused()
+		await expect(signupDialog.getByRole("alert")).toHaveCount(3)
+
+		await signupEmail.fill("jane@example.com")
+		await signupDialog.getByLabel("Password", { exact: true }).fill("password123")
+		const confirmPassword = signupDialog.getByLabel("Confirm password", { exact: true })
+		await confirmPassword.fill("password123")
+		await confirmPassword.press("Enter")
+		await expect(signupDialog.getByRole("alert")).toHaveCount(0)
+
+		await signupDialog.getByRole("button", { name: "Close" }).click()
+		await expect(signupDialog).toBeHidden()
+
+		const loginDialog = await openAuthDialog(page, "Log in")
+		await loginDialog.getByRole("button", { name: "Forgot password?", exact: true }).click()
+		const forgotDialog = page.getByRole("dialog", { name: "Forgot password?" })
+		await expect(forgotDialog).toBeVisible()
+		const forgotEmail = forgotDialog.getByLabel("Email", { exact: true })
+
+		await forgotEmail.press("Enter")
+		await expect(forgotDialog.getByText("Please enter your email")).toBeVisible()
+		await expect(forgotEmail).toBeFocused()
+		await expect(forgotDialog.getByRole("alert")).toHaveText("Please enter your email")
+
+		await forgotEmail.fill("jane@example.com")
+		await forgotEmail.press("Enter")
+		await expect(forgotDialog.getByRole("alert")).toHaveCount(0)
 	})
 
 	test("closes on Escape, close button, and backdrop and restores focus", async ({ page }) => {
