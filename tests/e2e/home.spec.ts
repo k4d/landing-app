@@ -16,20 +16,14 @@ test.describe("Home page", () => {
 		await expect(page.locator("footer")).toBeVisible()
 	})
 
-	test("header exposes search, auth placeholders, and theme controls", async ({ page }) => {
+	test("header exposes search, auth buttons, and theme controls", async ({ page }) => {
 		await page.goto("/")
 
 		const header = page.locator("header")
 
 		await expect(header.getByRole("searchbox", { name: "Search" })).toBeVisible()
-		await expect(header.getByRole("link", { name: "Log in", exact: true })).toHaveAttribute(
-			"href",
-			"/login",
-		)
-		await expect(header.getByRole("link", { name: "Start Free", exact: true })).toHaveAttribute(
-			"href",
-			"/signup",
-		)
+		await expect(header.getByRole("button", { name: "Log in", exact: true })).toBeVisible()
+		await expect(header.getByRole("button", { name: "Start Free", exact: true })).toBeVisible()
 		await expect(header.getByRole("button", { name: "Toggle theme" })).toBeVisible()
 	})
 
